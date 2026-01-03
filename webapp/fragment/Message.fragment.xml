@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog id="MessageDialogId" resizable="true" state="Information" verticalScrolling="false" contentWidth="500px" contentHeight="300px">
+        <content>
+            <MessageView id="MessageViewDialogId" showDetailsPageHeader="false" itemSelect="onMessageViewItemSelect">
+                <MessageItem id="MessageItemDialogId" type="Information" title="{i18n>MessageTitle}" subtitle="{message}" description="{message}">
+                </MessageItem>
+            </MessageView>
+        </content>
+        <beginButton>
+            <Button id="MessageBeginButtonId" press="onMessageBeginButton" text="{i18n>MessageBeginButtonText}"/>
+        </beginButton>
+        <customHeader>
+            <Bar id="MessageBarId">
+                <contentMiddle>
+                    <Text id="MessageContentMiddleTextId" text="{i18n>CustomHeaderBarText}"></Text>
+                </contentMiddle>
+                <contentLeft>
+                    <Button id="MessageBackButtonId" icon="sap-icon://nav-back" visible="false" press="onMessageBackButton"></Button>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+    </Dialog>
+</core:FragmentDefinition>

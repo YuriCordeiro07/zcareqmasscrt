@@ -1,0 +1,124 @@
+<mvc:View controllerName="zcantu.zcareqmasscrt.controller.PurchaseRequisitionMass"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:t="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable">
+    <f:DynamicPage id="BupaBankDetailDynamicPage" preserveHeaderStateOnScroll="true" busy="{viewModel>/busy}"
+        showFooter="true" fitContent="true">
+        <f:title>
+            <f:DynamicPageTitle id="MainUploadDynamicPageTitle">
+                <f:actions>
+                    <ToolbarSpacer id="MainUploadToolbarActions" />
+                    <Button id="DonwloadTemplate" icon="sap-icon://download"
+                        text="{i18n>donwloadTemplate}" press="onDownloadTemplate"
+                        iconDensityAware="true"></Button>
+                    <Button id="Upload" text="{i18n>FileUpload}" press="onUpload" icon="sap-icon://upload"></Button>
+                    <u:FileUploader id="FileUploader" width="500px" tooltip="{i18n>FileUploader}" uploadComplete="onHandleComplete" change="onHandleChange" filenameLengthExceed="onFilenameLengthExceed" maximumFilenameLength="50" valueState="None" valueStateText="{i18n>Mandatory}"/>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+        <t:Table id="TableUpload">
+            <t:columns>
+                <t:Column width="100px">
+                    <Label text="{i18n>Sequence}"
+                        tooltip="{i18n>Sequence}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label 
+                            text="{parts:[{path:'Sequence'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="100px">
+                    <Label text="{i18n>PurchasingDocType}"
+                        tooltip="{i18n>PurchasingDocType}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label 
+                            text="{parts:[{path:'PurchasingDocType'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="100px">
+                    <Label text="{i18n>AccountAssignmentCategory}"
+                        tooltip="{i18n>AccountAssignmentCategory}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label 
+                            text="{parts:[{path:'AccountAssignmentCategory'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="120px">
+                    <Label text="{i18n>Material}"
+                        tooltip="{i18n>Material}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label text="{parts:[{path:'Material'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="70px">
+                    <Label text="{i18n>PurchaseReQuantity}"
+                        tooltip="{i18n>PurchaseReQuantity}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label text="{parts:[{path:'PurchaseReQuantity'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="70px">
+                    <Label text="{i18n>Currence}"
+                        tooltip="{i18n>Currence}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label  text="{parts:[{path:'Currence'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="150px">
+                    <Label text="{i18n>Plant}"
+                        tooltip="{i18n>Plant}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label  text="{parts:[{path:'Plant'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column  width="50px">
+                    <Label text="{i18n>PurchasingGroup}"
+                        tooltip="{i18n>PurchasingGroup}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label  text="{parts:[{path:'PurchasingGroup'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="60px">
+                    <Label text="{i18n>Requester}"
+                        tooltip="{i18n>Requester}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label text="{parts:[{path:'Requester'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="60px">
+                    <Label  text="{i18n>AccountNumber}"
+                        tooltip="{i18n>AccountNumber}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label text="{parts:[{path:'AccountNumber'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="60px">
+                    <Label text="{i18n>NetValue}"
+                        tooltip="{i18n>NetValue}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label text="{parts:[{path:'NetValue'}]}"></Label>
+                    </t:template>
+                </t:Column>
+                <t:Column width="60px">
+                    <Label text="{i18n>CostCenter}"
+                        tooltip="{i18n>CostCenter}" textAlign="Left"></Label>
+                    <t:template>
+                        <Label text="{parts:[{path:'CostCenter'}]}"></Label>
+                    </t:template>
+                </t:Column>
+            </t:columns>
+            <t:footer>
+                <OverflowToolbar id="MainUploadOverflowToolbar">
+                    <ToolbarSpacer id="MainUploadToolbarOverflow" />
+                    <Button id="ButtonCreateRequisitionMass" text="{i18n>ButtonCreateRequisitionMass}"
+                        icon="sap-icon://create" enabled="false" press="onCreateReqMass" />
+                </OverflowToolbar>
+            </t:footer>
+        </t:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

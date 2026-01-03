@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGWCA_REQUISITION_CREATE_MASS_SRV" xml:lang="pt" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="FileUpload" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IFileContent"/>
+                    <PropertyRef Name="IFileName"/>
+                    <PropertyRef Name="IMimeType"/>
+                </Key>
+                <Property Name="IFileContent" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Conteúdo do arquivo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IFileName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Nome do arquivo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IMimeType" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="MIME Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TUpload" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="FileContent"/>
+                    <PropertyRef Name="FileName"/>
+                    <PropertyRef Name="MimeType"/>
+                </Key>
+                <Property Name="ReqCreate" Type="Edm.String" Nullable="false" MaxLength="1024" sap:unicode="false" sap:label="Cadeia" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileContent" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Caractere 100" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Nome do arquivo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="MIME Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="RequisitionJob" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IJobcount"/>
+                </Key>
+                <Property Name="IJobcount" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Nº job" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="TJob" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Jobcount"/>
+                </Key>
+                <Property Name="Jobcount" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Nº job" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Jobname" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Nome do job" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Stepcount" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Nº etapa" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Jobgroup" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Grp.jobs" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Listident" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Ident.lista" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sdldate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Campo de caracteres do comprimento 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sdltime" Type="Edm.String" Nullable="false" MaxLength="11" sap:unicode="false" sap:label="Caractere 11" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sdluname" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Escalonador de 1 job" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Status job" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Enddate" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Campo de caracteres do comprimento 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endtime" Type="Edm.String" Nullable="false" MaxLength="11" sap:unicode="false" sap:label="Caractere 11" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EvText" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Fahztd" Type="Edm.String" Nullable="false" MaxLength="11" sap:unicode="false" sap:label="Caractere 11" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="State" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="30 caracteres" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Icon" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZGWCA_REQUISITION_CREATE_MASS_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="FileUploadSet" EntityType="ZGWCA_REQUISITION_CREATE_MASS_SRV.FileUpload" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="TUploadSet" EntityType="ZGWCA_REQUISITION_CREATE_MASS_SRV.TUpload" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="RequisitionJobSet" EntityType="ZGWCA_REQUISITION_CREATE_MASS_SRV.RequisitionJob" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="TJobSet" EntityType="ZGWCA_REQUISITION_CREATE_MASS_SRV.TJob" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://QAS.SAP.CANTUSTORE.COM.BR:44300/sap/opu/odata/sap/ZGWCA_REQUISITION_CREATE_MASS_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://QAS.SAP.CANTUSTORE.COM.BR:44300/sap/opu/odata/sap/ZGWCA_REQUISITION_CREATE_MASS_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
